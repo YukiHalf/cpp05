@@ -18,7 +18,7 @@ clean:
 	rm -Rf $(OBJS) $(DEPS)
 
 fclean: clean
-	rm -Rf ($NAME)
+	rm -Rf $(NAME)
 
 re: fclean
 	$(MAKE) all
