@@ -40,6 +40,9 @@ const char *AForm::GradeTooHighException::what() const throw() {
 const char *AForm::GradeTooLowException::what() const throw() {
   return ("Grade too low.");
 }
+const char *AForm::DocumentUnsigned::what() const throw() {
+  return ("Document needs to be signed first.");
+}
 
 std::ostream &operator<<(std::ostream &os, const AForm &other) {
   os << other.getName() << ", form sign: " << other.getReqSign()
@@ -49,8 +52,10 @@ std::ostream &operator<<(std::ostream &os, const AForm &other) {
 }
 
 void AForm::execute(const Bureaucrat &executor) const {
-  if (executor.getGrade() <= m_reqExec)
+  if (executor.getGrade() <= m_reqExec && m_isSigned == 1)
     performeAction();
+  else if (m_isSigned == 0)
+    throw DocumentUnsigned();
   else
     throw GradeTooLowException();
 }

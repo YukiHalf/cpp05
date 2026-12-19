@@ -36,6 +36,9 @@ public:
   public:
     virtual const char *what() const throw();
   };
+  class DocumentUnsigned : public std::exception {
+    virtual const char *what() const throw();
+  };
 };
 
 std::ostream &operator<<(std::ostream &os, AForm const &other);

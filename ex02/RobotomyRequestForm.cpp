@@ -2,7 +2,8 @@
 #include "AForm.hpp"
 #include <string>
 
-RobotomyRequestForm::RobotomyRequestForm() : AForm("RoboDefault", 72, 45) {};
+RobotomyRequestForm::RobotomyRequestForm()
+    : AForm("RoboDefault", 72, 45), m_target("RoboDefault") {};
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string &name)
     : AForm(name, 72, 45), m_target(name) {};
@@ -17,6 +18,7 @@ RobotomyRequestForm::operator=(const RobotomyRequestForm &other) {
   return *this;
 }
 
+RobotomyRequestForm::~RobotomyRequestForm() { std::cout << "Robo out\n"; };
 void RobotomyRequestForm::performeAction() const {
   int randomNumb;
 
