@@ -4,7 +4,7 @@
 #include <iostream>
 #include <string>
 
-class Form;
+class AForm;
 
 class Bureaucrat {
 private:
@@ -24,8 +24,8 @@ public:
   void increment();
   void decrement();
 
-  void signForm(Form &other);
-
+  void signForm(AForm &other);
+  void executeForm(AForm const &form) const;
   class GradeTooHighException : public std::exception {
   public:
     virtual const char *what() const throw();

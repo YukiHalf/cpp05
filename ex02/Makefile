@@ -1,6 +1,6 @@
 NAME = Bureaucrat
 
-SRCS = Bureaucrat.cpp main.cpp AFrom.cpp ShrubberyCreationForm.cpp
+SRCS = Bureaucrat.cpp main.cpp AForm.cpp ShrubberyCreationForm.cpp RobotomyRequestForm.cpp
 OBJS = $(SRCS:.cpp=.o)
 DEPS = $(OBJS:.o=.d)
 CXX = c++
