@@ -1,5 +1,6 @@
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
+#include "Intern.hpp"
 #include "PresidentialPardonForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
@@ -66,5 +67,11 @@ int main() {
   showForm(shrubbery, bob, boss);
   showForm(robotomy, bob, boss);
   showForm(pardon, bob, boss);
+
+  Intern jeff;
+  AForm *rrf;
+
+  rrf = jeff.makeForm("robotomy request", "Bender");
+  std::cout << *rrf;
   return 0;
 }
