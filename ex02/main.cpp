@@ -34,7 +34,8 @@ static void showGradeChanges() {
   std::cout << "After demotion: " << fine;
 }
 
-static void showForm(AForm &form, Bureaucrat &signer, const Bureaucrat &executor) {
+static void showForm(AForm &form, Bureaucrat &signer,
+                     const Bureaucrat &executor) {
   std::cout << "\nBefore: " << form;
   signer.signForm(form);
   executor.executeForm(form);
@@ -50,14 +51,18 @@ int main() {
   std::cout << "\n== Grade changes ==\n";
   showGradeChanges();
 
-  std::cout << "\n== Signing and execution ==\n";
-  Bureaucrat bob("Bob", 149);
+  Bureaucrat bob("Bob", 25);
   Bureaucrat boss("Boss", 1);
-  std::cout << "Signer: " << bob << "Executor: " << boss;
 
   ShrubberyCreationForm shrubbery("Schrub");
   RobotomyRequestForm robotomy("Robot");
   PresidentialPardonForm pardon("Preside");
+
+  std::cout << "\n== Unsigned execution must fail ==\n";
+  boss.executeForm(pardon);
+
+  std::cout << "\n== Sign each form, then execute it ==\n";
+  std::cout << "Signer: " << bob << "Executor: " << boss;
   showForm(shrubbery, bob, boss);
   showForm(robotomy, bob, boss);
   showForm(pardon, bob, boss);
